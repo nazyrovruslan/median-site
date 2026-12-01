@@ -60,6 +60,21 @@ safe('shorts',()=>{
   addEventListener('keydown',e=>{if(e.key==='Escape'&&pl.classList.contains('on'))close();});
 });
 
+/* карта «Локация»: тайлы OpenStreetMap без библиотек и без рекламы; точка data-lat/lon — в центре блока (там стоит маркер .pin) */
+safe('map',()=>{const box=$('#plTiles');if(!box)return;
+  const lat=+box.dataset.lat,lon=+box.dataset.lon,z=+box.dataset.z,n=2**z,T=256;
+  const px=(lon+180)/360*n*T,s=Math.sin(lat*Math.PI/180),py=(.5-Math.log((1+s)/(1-s))/(4*Math.PI))*n*T; // точка в пикселях мира на зуме z
+  let w0=0,h0=0;
+  const draw=()=>{const W=box.clientWidth,H=box.clientHeight;if(!W||!H||(W===w0&&H===h0))return;w0=W;h0=H;
+    const x0=Math.floor((px-W/2)/T),x1=Math.floor((px+W/2)/T),y0=Math.floor((py-H/2)/T),y1=Math.floor((py+H/2)/T);const f=document.createDocumentFragment();
+    for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++){const im=new Image();im.alt='';im.decoding='async';im.onload=()=>im.classList.add('on');
+      im.style.left=Math.round(W/2+x*T-px)+'px';im.style.top=Math.round(H/2+y*T-py)+'px';
+      im.src=`https://tile.openstreetmap.org/${z}/${x}/${y}.png`;f.appendChild(im);}
+    box.replaceChildren(f);};
+  const go=()=>{draw();addEventListener('resize',()=>requestAnimationFrame(draw));};
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go();}},{rootMargin:'400px'});io.observe(box);}else go();
+});
+
 /* видео о команде: тот же ролик, что на «О нас» (media/video/team.mp4), грузится по клику */
 safe('team',()=>{const b=$('#teamVid');b.addEventListener('click',()=>{if(b.querySelector('video'))return;const v=document.createElement('video');v.src='media/video/team.mp4';v.poster='media/video/team.webp';v.controls=true;v.playsInline=true;b.appendChild(v);v.play().catch(()=>{});goal('reel_open',{reel:'team'});},{once:false});});
 

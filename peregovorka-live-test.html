@@ -11,7 +11,7 @@
 <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/druk-wide-cyr-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/gt-walsheim-pro-400.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="css/peregovorka.css?v=9">
+<link rel="stylesheet" href="css/peregovorka.css?v=10">
 </head>
 <body>
 
@@ -150,12 +150,13 @@
     </div>
     <div class="pl-body">
       <div class="pl-photo" role="img" aria-label="Первый дом"></div>
-      <!-- карта без поиска (?text= выводил панель организаций с рекламой): центр на координатах «Первого дома» из Яндекс Карт, свой синий маркер поверх; карта не листается, клик — открыть в Яндекс Картах -->
+      <!-- своя карта без рекламы: тайлы OpenStreetMap вокруг «Первого дома» (js/peregovorka.js → map), точка — ровно в центре под нашим маркером; клик — Яндекс Карты с меткой -->
       <div class="pl-map">
-        <iframe title="Карта: Первый дом, Большой Гнездниковский пер., 1с2" loading="lazy" tabindex="-1" src="https://yandex.ru/map-widget/v1/?ll=37.605301%2C55.761482&amp;z=17&amp;l=map"></iframe>
+        <div class="pl-tiles" id="plTiles" data-lat="55.761482" data-lon="37.605301" data-z="17" aria-hidden="true"></div>
         <a class="pl-hit" href="https://yandex.ru/maps/?ll=37.605301%2C55.761482&amp;z=17&amp;pt=37.605301%2C55.761482%2Cpm2blm" target="_blank" rel="noopener" aria-label="Первый дом на Яндекс Картах: Большой Гнездниковский пер., 1с2">
           <span class="pin" aria-hidden="true"><span class="pin-tag"><b>Первый дом</b>Вход с Большого Гнездниковского</span><span class="pin-dot"></span></span>
         </a>
+        <a class="pl-osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
       </div>
     </div>
   </div>
@@ -171,6 +172,6 @@
 
 <div class="pl" id="player" aria-hidden="true"><video playsinline controls></video><button class="pl-x" type="button" aria-label="Закрыть">×</button></div>
 
-<script src="js/peregovorka.js?v=7" defer></script>
+<script src="js/peregovorka.js?v=8" defer></script>
 </body>
 </html>
