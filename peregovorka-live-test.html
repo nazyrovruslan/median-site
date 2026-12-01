@@ -11,7 +11,7 @@
 <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/druk-wide-cyr-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/gt-walsheim-pro-400.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="css/peregovorka.css?v=6">
+<link rel="stylesheet" href="css/peregovorka.css?v=7">
 </head>
 <body>
 
@@ -31,14 +31,15 @@
   <section class="hero">
     <h1 class="d"><span>Вас пригласили</span><br><span class="o w">в совет директоров</span></h1>
     <p class="d when">23 января в Москве</p>
-    <p class="lead">Закрытый бизнес-завтрак для избранных Head&nbsp;of&nbsp;DevRel — первый живой разговор с&nbsp;героями нашего подкаста</p>
+    <p class="lead">Закрытый бизнес-завтрак для избранных Head&nbsp;of&nbsp;DevRel<br>первый живой разговор с&nbsp;героями нашего подкаста</p>
     <a class="btn btn-white btn-air" href="#register"><span class="off">Принять приглашение  →</span><span class="on" aria-hidden="true"><i class="dot"></i>ON AIR</span></a>
     <div class="lightbox">
-      <img class="wire" src="media/peregovorka/wire-lightbox.webp" alt="" aria-hidden="true" style="left:calc(618 * var(--u));top:calc(-43 * var(--u));width:calc(553 * var(--u))">
-      <!-- поворот по прокрутке: кадры media/peregovorka/lightbox/00–36 (слева → анфас 24 → справа), макет «Лайтбокс кадры» -->
-      <img class="lb-still" src="media/peregovorka/lightbox/24.webp" alt="Переговорка" width="1320" height="600">
-      <canvas class="lb-cv" id="lbCv" width="1320" height="600" aria-hidden="true"></canvas>
+      <img class="wire" src="media/peregovorka/wire-lightbox.webp" alt="" aria-hidden="true" style="left:calc(578 * var(--u));top:calc(-47 * var(--u));width:calc(553 * var(--u))">
+      <!-- поворот по прокрутке: кадры media/peregovorka/lightbox/00–40 — рендер Blender от −20° до +20° через 1°, анфас 20 -->
+      <img class="lb-still" src="media/peregovorka/lightbox/20.webp" alt="Переговорка" width="1220" height="522">
+      <canvas class="lb-cv" id="lbCv" width="1220" height="522" aria-hidden="true"></canvas>
     </div>
+    <p class="lb-cap">Пространство, где можно примерить роль руководителя, клиента<br> или коллеги из&nbsp;индустрии и&nbsp;увидеть привычные<br> рабочие ситуации с&nbsp;их&nbsp;стороны.</p>
   </section>
 
   <section class="table">
@@ -77,11 +78,11 @@
     <img class="wire" src="media/peregovorka/wire-program.webp" alt="" aria-hidden="true" style="left:calc(-158 * var(--u));top:calc(100% - 169 * var(--u));width:calc(302 * var(--u))">
     <h2 class="d h2">Программа<br><span class="o w">мероприятия</span></h2>
     <ol>
-      <li><span class="t">11:30</span><span class="n">Завтрак</span><span class="x">Знакомимся до начала программы.</span></li>
-      <li><span class="t">12:30</span><span class="n">Открытие и лекция</span><span class="x">Алина Саяпова открывает встречу. Руслан Назыров, CEO median.agency: [тема уточняется].</span></li>
-      <li class="hl"><span class="t">13:05</span><span class="n">Дискуссия «C-level в&nbsp;ИТ: как принимаются решения?»</span><span class="x">CEO, CTO и&nbsp;CPO из&nbsp;ИТ — о&nbsp;том, как они оценивают DevRel и&nbsp;за&nbsp;что дают бюджет. CTO — Александр Швец, Avito Tech. CEO — уточняется. CPO — уточняется. Модератор — Алина Саяпова, программный директор South HUB, co-founder median.agency.</span></li>
-      <li><span class="t">14:15</span><span class="n">Ланч</span><span class="x">Перерыв перед стратсессией.</span></li>
-      <li class="hl"><span class="t">14:45</span><span class="n">Стратсессия «Совет директоров»</span><span class="x">На час вы оказываетесь в&nbsp;совете директоров. Решаете, утвердить стратегию или отклонить, и&nbsp;защищаете решение перед всем залом.</span></li>
+      <li><span class="t">11:30</span><span class="n">Завтрак</span><span class="x">Знакомимся до начала программы</span></li>
+      <li><span class="t">12:30</span><span class="n">Открытие и лекция</span><span class="x">Алина Саяпова, co-founder and Community Director South HUB, co-founder median.agency, открывает встречу.<br>Руслан Назыров, CEO median.agency: тема уточняется</span></li>
+      <li class="hl"><span class="t">13:05</span><span class="n">Дискуссия «C-level в&nbsp;ИТ: как принимаются решения?»</span><span class="x">CEO, CTO, CPO и&nbsp;HRD из&nbsp;ИТ — о&nbsp;том, как они оценивают DevRel и&nbsp;за&nbsp;что дают бюджет. Модератор — Алина Саяпова</span></li>
+      <li><span class="t">14:15</span><span class="n">Обед</span><span class="x">Перерыв перед стратсессией</span></li>
+      <li class="hl"><span class="t">14:45</span><span class="n">Стратсессия «Совет директоров»</span><span class="x">На час вы оказываетесь в&nbsp;совете директоров. Решаете, утвердить стратегию или отклонить, и&nbsp;защищаете решение перед всем залом</span></li>
       <li><span class="t">16:00</span><span class="n">Свободное общение</span><span class="x"></span></li>
     </ol>
   </section>
@@ -96,7 +97,7 @@
       <h2 class="d h2">Переговорка<br><span class="o w">уже в эфире</span></h2>
       <a class="badge" href="https://www.youtube.com/playlist?list=PLOSaAOfkYvwR9WzYSEFUy578sYiJ2dQRJ" target="_blank" rel="noopener" aria-label="Смотреть подкаст «Переговорка» на YouTube"><span class="a"><i class="dot"></i>ON AIR</span><span class="b">Смотреть →</span></a>
     </div>
-    <p class="light">В&nbsp;нашем подкасте мы уже говорили с&nbsp;HR-директорами и&nbsp;командами DevRel из&nbsp;Яндекса, Т-Банка, X5 и&nbsp;Avito. 23&nbsp;января мы выключаем камеры и&nbsp;микрофоны. Вы станете первым гостем этого офлайн-формата и&nbsp;получите возможность задать вопросы тем, кого привыкли видеть только на&nbsp;экране.</p>
+    <p class="light">В&nbsp;нашем подкасте мы уже говорили с&nbsp;HR-директорами и&nbsp;командами DevRel из&nbsp;Яндекса, Т-Банка, X5 и&nbsp;Avito. 23&nbsp;января мы выключаем камеры и&nbsp;микрофоны. Вы станете первым гостем этого офлайн-формата и&nbsp;получите возможность задать вопросы тем, кого привыкли видеть только на&nbsp;экране</p>
     <div class="shorts">
       <div class="sh-track" id="shTrack"></div>
       <div class="sh-nav"><button type="button" id="shPrev" aria-label="Назад">←</button><div class="sh-dots" id="shDots"></div><button type="button" id="shNext" aria-label="Вперёд">→</button></div>
@@ -126,7 +127,7 @@
   <div class="wrap">
     <form id="regForm" novalidate>
       <h2 class="d h2">Подтвердите<br><span class="o w">свой статус</span></h2>
-      <p class="light">Встреча проходит строго по&nbsp;именным приглашениям. Количество мест ограничено форматом совета директоров. Пожалуйста, подтвердите участие до&nbsp;7&nbsp;декабря.</p>
+      <p class="light">Встреча проходит строго по&nbsp;именным приглашениям. Количество мест ограничено форматом совета директоров. Пожалуйста, подтвердите участие до&nbsp;15&nbsp;декабря.</p>
       <div class="flds">
         <label class="fld"><span>Имя и фамилия*</span><input name="name" autocomplete="name" required></label>
         <label class="fld"><span>Компания*</span><input name="company" autocomplete="organization" required></label>
@@ -164,6 +165,6 @@
 
 <div class="pl" id="player" aria-hidden="true"><video playsinline controls></video><button class="pl-x" type="button" aria-label="Закрыть">×</button></div>
 
-<script src="js/peregovorka.js?v=6" defer></script>
+<script src="js/peregovorka.js?v=7" defer></script>
 </body>
 </html>
