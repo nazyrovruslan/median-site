@@ -11,7 +11,7 @@
 <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/druk-wide-cyr-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/gt-walsheim-pro-400.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="css/peregovorka.css?v=8">
+<link rel="stylesheet" href="css/peregovorka.css?v=9">
 </head>
 <body>
 
@@ -150,7 +150,13 @@
     </div>
     <div class="pl-body">
       <div class="pl-photo" role="img" aria-label="Первый дом"></div>
-      <div class="pl-map"><iframe title="Карта: Первый дом, Большой Гнездниковский пер., 1с2" loading="lazy" src="https://yandex.ru/map-widget/v1/?text=%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%BE%D0%B9%20%D0%93%D0%BD%D0%B5%D0%B7%D0%B4%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D0%B5%D1%80%D0%B5%D1%83%D0%BB%D0%BE%D0%BA%2C%201%D1%812%2C%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0&amp;z=16"></iframe></div>
+      <!-- карта без поиска (?text= выводил панель организаций с рекламой): центр на координатах «Первого дома» из Яндекс Карт, свой синий маркер поверх; карта не листается, клик — открыть в Яндекс Картах -->
+      <div class="pl-map">
+        <iframe title="Карта: Первый дом, Большой Гнездниковский пер., 1с2" loading="lazy" tabindex="-1" src="https://yandex.ru/map-widget/v1/?ll=37.605301%2C55.761482&amp;z=17&amp;l=map"></iframe>
+        <a class="pl-hit" href="https://yandex.ru/maps/?ll=37.605301%2C55.761482&amp;z=17&amp;pt=37.605301%2C55.761482%2Cpm2blm" target="_blank" rel="noopener" aria-label="Первый дом на Яндекс Картах: Большой Гнездниковский пер., 1с2">
+          <span class="pin" aria-hidden="true"><span class="pin-tag"><b>Первый дом</b>Вход с Большого Гнездниковского</span><span class="pin-dot"></span></span>
+        </a>
+      </div>
     </div>
   </div>
 </section>
