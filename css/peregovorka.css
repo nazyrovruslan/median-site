@@ -182,8 +182,20 @@ button{font:inherit;color:inherit}
 .pl-body{display:flex;gap:22px;margin-top:calc(81 * var(--u));height:calc(347 * var(--u));min-height:240px}
 .pl-photo{position:relative;flex:0 0 calc(368 * var(--u));border-radius:14.4px;overflow:hidden;background:#d9d4cc url(../media/peregovorka/place-1.webp) center/cover;background-image:image-set(url(../media/peregovorka/place-1.webp) 1x,url(../media/peregovorka/place-1@2x.webp) 2x)} /* 736 и 1104 px из исходника Figma 1864×1200 */
 .pl-photo::after{content:"";position:absolute;inset:auto 0 0;height:31%;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.45))}
-.pl-map{flex:1;border-radius:14.4px;overflow:hidden;background:#e8e8e8}
-.pl-map iframe{width:100%;height:100%;border:0;filter:grayscale(1) contrast(.95)}
+.pl-map{position:relative;flex:1;border-radius:14.4px;overflow:hidden;background:#e8e8e8}
+.pl-map iframe{width:100%;height:100%;border:0;filter:grayscale(1) contrast(.95);pointer-events:none}
+/* свой маркер: центр карты = точка «Первого дома» (ll), остриё — ровно в центре */
+.pl-hit{position:absolute;inset:0;z-index:1;color:var(--dark-ink);text-decoration:none}
+.pin{position:absolute;left:50%;top:50%;width:0;height:0}
+.pin-dot{position:absolute;left:-11px;top:-11px;width:22px;height:22px;border-radius:50%;background:var(--blue);border:4px solid #fff;box-shadow:0 2px 10px rgba(0,40,100,.35)}
+.pin-dot::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px solid var(--blue);opacity:0;animation:ping 2.4s ease-out infinite}
+@keyframes ping{0%{transform:scale(.4);opacity:.7}100%{transform:scale(1.4);opacity:0}}
+.pin-tag{position:absolute;left:0;bottom:22px;translate:-50% 0;white-space:nowrap;background:#fff;border-radius:12px;padding:9px 14px 10px;box-shadow:0 6px 24px rgba(17,18,20,.18);font:400 13px/1.35 var(--body);color:rgba(17,18,20,.7);transition:background-color .25s,color .25s}
+.pin-tag b{display:block;font:500 16px/1.3 var(--body);color:var(--dark-ink);transition:color .25s}
+.pin-tag::after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;background:inherit;rotate:45deg;translate:-50% 0;border-radius:0 0 3px 0}
+.pl-hit:hover .pin-tag,.pl-hit:focus-visible .pin-tag{background:var(--blue);color:rgba(255,255,255,.85)}
+.pl-hit:hover .pin-tag b,.pl-hit:focus-visible .pin-tag b{color:#fff}
+@media (prefers-reduced-motion:reduce){.pin-dot::after{animation:none}}
 
 /* ---------- подвал ---------- */
 .foot{background:var(--ink);height:108px;display:flex;align-items:center;padding:0 40px;font-size:14px;line-height:1.4}
