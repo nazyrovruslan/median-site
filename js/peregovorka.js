@@ -8,15 +8,15 @@ const goal=(name,params)=>{try{window.ym&&ym(9380047,'reachGoal',name,params||{}
 /* лайтбокс на первом экране поворачивается от прокрутки (макет «Лайтбокс кадры»: слева → анфас → справа); между кадрами — растворение */
 safe('lightbox',()=>{
   const box=$('.lightbox'),cv=$('#lbCv');if(!box||!cv||reduce)return; // при «меньше движения» стоит анфас (картинка lb-still)
-  // 37 кадров: ключевые 00 (слева), 12 (полуоборот), 24 (анфас), 36 (справа); между ними — перспективный морфинг надписи
-  const N=37,FRONT=24,ctx=cv.getContext('2d'),fr=[];let cur=-1,shown=-1,raf=0;
-  const small=innerWidth<=820; // на телефоне кадры вдвое меньше (660×300)
-  if(small){cv.width=660;cv.height=300;}
+  // 41 кадр через 1°: −20° (00) → анфас (20) → +20° (40); ключевые — рендеры Blender через 4,5°, между ними — оптический поток
+  const N=41,FRONT=20,ctx=cv.getContext('2d'),fr=[];let cur=-1,shown=-1,raf=0;
+  const small=innerWidth<=820; // на телефоне кадры вдвое меньше (610×261)
+  if(small){cv.width=610;cv.height=261;}
   const src=i=>`media/peregovorka/lightbox/${small?'m/':''}${String(i).padStart(2,'0')}.webp`;
   // поворот растянут на весь путь лайтбокса: от верха страницы до момента, когда он уходит за верх окна; анфас — на середине пути
   const target=()=>{const b=box.getBoundingClientRect(),end=Math.max(1,b.bottom+scrollY),p=Math.min(1,Math.max(0,scrollY/end));
     const q=p*p*(3-2*p); // мягкий старт и финиш
-    return Math.min(N-1,q<=.5?6+q/.5*(FRONT-6):FRONT+(q-.5)/.5*(N-1-FRONT));}; // на старте уже чуть развёрнут (кадр 6), не в профиль
+    return Math.min(N-1,q<=.5?6+q/.5*(FRONT-6):FRONT+(q-.5)/.5*(N-1-FRONT));}; // на старте −14° (кадр 6), к концу пути +20°
   const ok=i=>fr[i]&&fr[i].complete&&fr[i].naturalWidth;
   const paint=f=>{let i=Math.floor(f),k=f-i;if(!ok(i)){ // кадр ещё не скачан — ближайший готовый
       let j=0;while(j<N&&!ok(i-j)&&!ok(i+j))j++;i=ok(i-j)?i-j:i+j;k=0;if(!ok(i))return false;}

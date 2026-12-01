@@ -63,12 +63,13 @@ button{font:inherit;color:inherit}
 .hero h1{font-size:calc(65 * var(--u))}
 .hero .when{font-size:calc(33.24 * var(--u));line-height:1.2;margin:calc(61 * var(--u)) 0 14px}
 .hero .lead{width:calc(531 * var(--u));min-width:300px;margin:0 auto 30px;color:var(--t80);font-size:16px}
-.lightbox{position:relative;width:calc(880 * var(--u));height:calc(400 * var(--u));margin:calc(43 * var(--u)) auto 0}
+.lightbox{position:relative;width:calc(820 * var(--u));height:calc(351 * var(--u));margin:calc(49 * var(--u)) auto 0} /* кадр 1220×522: коробка анфас ≈ 800 px макета, как «3D · лайтбокс» */
+.lb-cap{position:relative;z-index:2;width:calc(933 * var(--u));max-width:calc(100% - 40px);margin:calc(88 * var(--u)) auto 0;font-size:calc(26 * var(--u));line-height:1.45;color:#fff}
 .lb-still,.lb-cv{position:absolute;inset:0;width:100%;height:100%;z-index:1}
 .lb-cv{opacity:0}
 .lightbox.live .lb-cv{opacity:1}.lightbox.live .lb-still{opacity:0}
 .wire{position:absolute;height:auto;pointer-events:none;z-index:0;max-width:none}
-.table{position:relative;text-align:center;color:var(--dark-ink);margin-top:calc(280 * var(--u))}
+.table{position:relative;text-align:center;color:var(--dark-ink);margin-top:calc(263 * var(--u))}
 .table .o{-webkit-text-stroke-color:var(--dark-ink)}
 .prompter{position:relative;width:calc(1052 * var(--u));height:calc(525 * var(--u));margin:calc(56 * var(--u)) auto 0}
 .pr-body{position:absolute;inset:0;width:100%;height:100%;z-index:1}
@@ -211,7 +212,8 @@ button{font:inherit;color:inherit}
   .hdr{padding:16px 20px 0}.hdr nav{gap:16px;font-size:13px}.hdr-line{margin-top:14px}
   .hero{padding-top:120px}.hero h1{font-size:clamp(22px,6.6vw,34px)}.hero .when{font-size:18px;margin-top:36px}
   .hero .lead{width:auto;font-size:15px}
-  .lightbox{width:calc(100vw - 16px);height:auto;aspect-ratio:1320/600;margin-top:36px}
+  .lightbox{width:calc(100vw - 16px);height:auto;aspect-ratio:1220/522;margin-top:36px}
+  .lb-cap{font-size:17px;margin-top:32px}.lb-cap br{display:none}
   .wire{display:none}
   .table{margin-top:72px}.table .h2{font-size:clamp(17px,5.2vw,28px)}
   .prompter{width:calc(100vw - 24px);height:auto;aspect-ratio:1052/525;margin-top:32px}
