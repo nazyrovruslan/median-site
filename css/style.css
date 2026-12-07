@@ -1062,6 +1062,7 @@ html.kbd .chips input:focus-visible+label{outline:2px solid var(--paper);outline
 .sp-ph figure:nth-child(3n+1),.sp-ph figure:last-child:nth-child(3n+2){grid-column:1/-1}
 .sp-ph figure{margin:0}
 .sp-ph img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.sp-ph img[src$="ptc-split-6.webp"]{object-position:50% 18%} /* People Tech Camp: вертикальное фото трёх человек в кадре 3:2 — по центру срезались лица, сдвигаем кадр вверх */
 /* бегущие ленты */
 .cb-mq{padding-block:clamp(56px,7vw,135px);overflow:hidden}
 .mq+.mq{margin-top:24px}
