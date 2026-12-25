@@ -82,7 +82,7 @@ const sitemap = [{ loc: SITE, lastmod: [gitDate('index.html'), gitDate('content/
 let n = 0;
 
 // кейсы
-const reserved = new Set(['index', '404', 'privacy', 'consent', 'about', 'jobs']);
+const reserved = new Set(['index', '404', 'privacy', 'consent', 'about', 'jobs', 'peregovorka-live']);
 for (const k of CASES_ALL) {
   if (!/^[a-z0-9-]+$/.test(k.id) || reserved.has(k.id) || k.id.startsWith('vacancy-')) { console.warn(`seo: пропускаю кейс с адресом «${k.id}»`); continue; }
   const name = plain(k.name);
@@ -110,6 +110,8 @@ page({
   ld: [{ '@type': 'AboutPage', name: 'О нас', url: SITE + 'about', about: { '@id': SITE + '#org' } }, crumbs(['О нас', SITE + 'about'])]
 });
 sitemap.push({ loc: SITE + 'about', lastmod: gitDate('index.html') });
+// посадка «Переговорка — Совет директоров» (своя страница, не копия index.html)
+if (fs.existsSync('peregovorka-live.html')) sitemap.push({ loc: SITE + 'peregovorka-live', lastmod: gitDate('peregovorka-live.html') });
 n++;
 
 // вакансии: список и страницы с JobPosting (Google Вакансии)

@@ -35,7 +35,8 @@
   "client": "median.agency",
   "format": "Видеоподкаст",
   "links": [
-    "https://www.youtube.com/playlist?list=PLOSaAOfkYvwR9WzYSEFUy578sYiJ2dQRJ"
+    "https://www.youtube.com/playlist?list=PLOSaAOfkYvwR9WzYSEFUy578sYiJ2dQRJ",
+    "https://median.agency/peregovorka-live"
   ],
   "blocks": [
     {
