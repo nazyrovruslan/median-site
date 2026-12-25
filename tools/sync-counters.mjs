@@ -1,7 +1,7 @@
 // Счётчики и пиксели — на всех страницах сайта одинаково (Руслан 11.11: «пусть всегда стоят все метрики и пиксели в хеде»).
 // Работают по умолчанию; если посетитель нажал «Отказаться» в плашке cookie (localStorage analytics=off), блок ничего не грузит — см. политику cookie, privacy.html#cookies.
 // Источник — content/settings/counters.json (админка → Настройки → «Счётчики и пиксели сайта»): номер Метрики, ID потока GA, пиксель VK, свой код.
-// Отсюда собирается блок «<!-- счётчики … -->…<!-- /счётчики -->» в <head> index.html, privacy.html, consent.html, 404.html
+// Отсюда собирается блок «<!-- счётчики … -->…<!-- /счётчики -->» в <head> index.html, privacy.html, consent.html, 404.html, peregovorka-live.html
 // (страницы кейсов, «О нас», вакансий — копии index.html; КП берут блок через siteCounters() в tools/build-kp.mjs).
 // Запуск: node tools/sync-counters.mjs (в деплое — первым делом, до сборки КП и SEO-страниц)
 import fs from 'fs';
@@ -38,7 +38,7 @@ export function siteCounters() {
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const block = buildBlock();
-  for (const f of ['index.html', 'privacy.html', 'consent.html', '404.html']) {
+  for (const f of ['index.html', 'privacy.html', 'consent.html', '404.html', 'peregovorka-live.html']) {
     const s = fs.readFileSync(f, 'utf8');
     const re = find(s), next = re ? s.replace(re, () => block) : s.replace('</head>', block + '\n</head>');
     if (next !== s) { fs.writeFileSync(f, next); console.log(f + ': счётчики обновлены'); }
