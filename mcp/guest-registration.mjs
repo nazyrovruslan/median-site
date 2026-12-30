@@ -35,14 +35,17 @@ async function deliver(payload, key, transport) {
     const at = String(Math.floor(Date.now() / 1000));
     const mac = await crypto.subtle.sign('HMAC', credential, ENCODER.encode(at + '.' + body));
     const signature = Array.from(new Uint8Array(mac), b => b.toString(16).padStart(2, '0')).join('');
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 5500);
     try {
       const result = await transport(ENDPOINT, {
-        method: 'POST', redirect: 'error', body, signal: AbortSignal.timeout(5500),
+        method: 'POST', redirect: 'manual', body, signal: controller.signal,
         headers: { 'Content-Type': 'application/json', 'X-Event-Time': at, 'X-Event-Signature': signature },
       });
       if (result.ok && (await result.json()).accepted === true) return true;
       if (result.status < 500 && result.status !== 429) break;
     } catch { /* The receiving side serializes duplicate submissions. */ }
+    finally { clearTimeout(timer); }
   }
   console.error('event.registration.failed');
   return false;
