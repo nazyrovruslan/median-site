@@ -81,17 +81,18 @@ safe('team',()=>{const b=$('#teamVid');b.addEventListener('click',()=>{if(b.quer
 /* форма: письмо на hello@median.agency через воркер (mcp/worker.js, /form); если не дошло — письмо в почте посетителя (Руслан 24.11: «со всех трёх форм слать на почту») */
 safe('form',()=>{const f=$('#regForm'),ok=$('#regOk');let TO='hello@median.agency';const btn=f.querySelector('button[type=submit]');
   f.addEventListener('submit',async e=>{e.preventDefault();const v=n=>(f[n].value||'').trim();
-    const miss=['name','company','role','contact'].find(n=>!v(n));
+    const miss=['name','company','role','email','contact'].find(n=>!v(n));
     if(miss){ok.textContent='Заполните все поля со звёздочкой';f[miss].focus();return;}
+    if(!/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(v('email'))){ok.textContent='Проверьте почту — похоже, в адресе опечатка';f.email.focus();return;}
     if(!f.agree.checked){ok.textContent='Нужно согласие на обработку персональных данных';f.agree.focus();return;}
     if(v('website'))return; // ловушка для ботов
-    const fields=[['Мероприятие','Переговорка — Совет директоров, 23 января'],['Имя и фамилия',v('name')],['Компания',v('company')],['Должность',v('role')],['Telegram или телефон',v('contact')],['Согласие на обработку данных',new Date().toLocaleString('ru-RU')]];
+    const fields=[['Мероприятие','Переговорка — Совет директоров, 23 января'],['Имя и фамилия',v('name')],['Компания',v('company')],['Должность',v('role')],['Почта',v('email')],['Telegram или телефон',v('contact')],['Согласие на обработку данных',new Date().toLocaleString('ru-RU')]];
     const subject='Переговорка 23 января — подтверждение участия: '+v('name')+' ('+v('company')+')';
     goal('event_register',{event:'peregovorka-live'});
     btn.disabled=true;ok.textContent='Отправляем…';let sent=false;
     const ac=new AbortController(),t=setTimeout(()=>ac.abort(),25000);
     try{const r=await fetch('https://median-mcp.nazyrov-ruslan.workers.dev/form',{method:'POST',headers:{'Content-Type':'application/json'},signal:ac.signal,
-        body:JSON.stringify({form:'event',subject,fields,page:location.href,website:v('website')})});
+        body:JSON.stringify({form:'event',subject,fields,reply_to:v('email'),page:location.href,website:v('website')})});
       const j=await r.json().catch(()=>({}));if(j.to)TO=j.to;sent=r.ok&&j.ok===true;}catch(err){}
     clearTimeout(t);btn.disabled=false;
     if(sent){ok.textContent=`Спасибо, ${v('name')}! Участие подтверждено, мы свяжемся с вами.`;f.reset();return;}
