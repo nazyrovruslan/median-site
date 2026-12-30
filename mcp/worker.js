@@ -9,6 +9,7 @@
 // Настройка и деплой — mcp/README.md.
 
 import { connect } from 'cloudflare:sockets';
+import { queueRegistration, checkRegistration } from './guest-registration.mjs';
 
 const REPO = 'nazyrovruslan/median-site';
 const BRANCH = 'main';
@@ -230,13 +231,14 @@ const TOOLS = [
 // ---------- HTTP ----------
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, execution) {
     const url = new URL(req.url);
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors() });
     if (url.pathname === '/' || url.pathname === '/health') return text('median MCP: ok');
     if (url.pathname.startsWith('/auth') || url.pathname === '/callback') return oauth(url, req, env);
     if (url.pathname === '/gh' || url.pathname.startsWith('/gh/')) return ghProxy(url, req, env);
-    if (url.pathname === '/form') return formMail(req, env);
+    if (url.pathname === '/form' && req.method === 'HEAD' && req.headers.has('X-Guest-Check')) return checkRegistration(req, env);
+    if (url.pathname === '/form') return formMail(req, env, execution);
     const who = await authorized(url, req, env);
     if (who === null) return text('not found', 404);
     if (req.method === 'GET') return text('MCP: POST JSON-RPC here', 405, { Allow: 'POST' });
@@ -262,7 +264,7 @@ export default {
 const FORM_ORIGINS = /^https:\/\/((www\.)?median\.agency|nazyrovruslan\.github\.io)$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 const FORM_KINDS = { brief: 'Заявка с сайта', vacancy: 'Отклик на вакансию', event: 'Регистрация на мероприятие' };
 const formHits = new Map(); // ip → время последних отправок (в пределах одного экземпляра воркера)
-async function formMail(req, env) {
+async function formMail(req, env, execution) {
   if (req.method !== 'POST') return json({ ok: false, error: 'method' }, 405);
   const origin = req.headers.get('Origin') || '';
   if (origin && !FORM_ORIGINS.test(origin)) return json({ ok: false, error: 'origin' }, 403);
@@ -279,6 +281,7 @@ async function formMail(req, env) {
   const fields = (Array.isArray(d.fields) ? d.fields : []).slice(0, 30)
     .map(f => [one(f && f[0], 80), String((f && f[1]) ?? '').replace(/\r\n?/g, '\n').trim().slice(0, 5000)]).filter(f => f[0] && f[1]);
   if (!fields.length) return json({ ok: false, error: 'empty' }, 400);
+  if (d.form === 'event') queueRegistration(execution, env, origin, d, fields);
   const kind = FORM_KINDS[d.form] || 'Форма сайта';
   const subject = one(d.subject, 160) || kind;
   const replyTo = /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(one(d.reply_to, 200)) ? one(d.reply_to, 200) : '';
