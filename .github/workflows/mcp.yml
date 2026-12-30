@@ -34,9 +34,11 @@ jobs:
           secrets: |
             GH_TOKEN
             MCP_SECRET
+            MEDIAN_GUEST_KEY
         env:
           GH_TOKEN: ${{ secrets.MCP_GITHUB_TOKEN }}
           MCP_SECRET: ${{ secrets.MCP_SECRET }}
+          MEDIAN_GUEST_KEY: ${{ secrets.MEDIAN_GUEST_KEY }}
       - name: Ключи входа через GitHub
         if: steps.check.outputs.skip != '1' && env.OAUTH_CLIENT_ID != '' && env.OAUTH_CLIENT_SECRET != ''
         working-directory: mcp
